@@ -392,7 +392,7 @@ const CATS=[
  {n:"Filo Barber Studio",e:"✂️",cita:1,p:[]}
 ];
 // BANNER: [imagen, texto, categoría que abre al tocarlo]
-const BANNERS=[["img/terramar-oleo-capilar.jpg","💄 Terramar Yessi · Belleza","Terramar Yessi"],["img/pollo-rostizado.jpg","🍗 Pollos asados","Pollos asados"],["img/comida-chiles.jpg","🍲 Cocina económica","Cocina económica"],["img/cemento.jpg","🧱 Materiales de construcción","Materiales de construcción"],["img/moto1.jpg","🏍️ Mecánica de moto","Mecánica de moto"],["img/mandaditos2.jpg","🛵 Mandaditos","Mandaditos"],["img/barber-centro.jpg","💈 Barbería","Barbería"]];
+const BANNERS=[["img/terramar-oleo-capilar.jpg","💄 Terramar Yessi · Belleza","Terramar Yessi"],["img/pollo-rostizado.jpg","🍗 Pollos asados","Pollos asados"],["img/comida-chiles.jpg","🍲 Cocina económica","Cocina económica"],["img/cemento.jpg","🧱 Materiales de construcción","Materiales de construcción"],["img/moto1.jpg","🏍️ Mecánica de moto","Mecánica de moto"],["img/mandaditos-zumpango.jpg","🛵 Mandaditos","Mandaditos"],["img/barber-centro.jpg","💈 Barbería","Barbería"]];
 const cart={}; let view=null, bi=0;
 const $=s=>document.querySelector(s), fmt=n=>"$"+n.toFixed(2);
 // BARBERÍAS: cada una con sus propios servicios [nombre, precio], horario (abre / cierra = hora en que ya no inicia otra cita), duración de cita (min) y días a mostrar
@@ -440,25 +440,24 @@ function renderTaller(a){
 }
 // MANDADITOS: cada servicio con su WhatsApp, Facebook (fb, opcional), imagen y costo del servicio
 const MANDS=[
- {nombre:"Mandaditos Zumpango",wa:"",fb:"https://www.facebook.com/",img:"img/mandaditos1.jpg",lugar:"Zumpango",costo:50},
- {nombre:"Mandaditos Noemí",wa:"",fb:"https://www.facebook.com/",img:"img/mandaditos2.jpg",lugar:"Zumpango",costo:50},
- {nombre:"Mandaditos Moisés",wa:"",fb:"https://www.facebook.com/",img:"img/mandaditos1.jpg",lugar:"Zumpango",costo:50}
+ {nombre:"Mandaditos Zumpango",wa:"525664362580",fb:"https://www.facebook.com/share/1AQfgAeGoa/",img:"img/mandaditos-zumpango.jpg",lugar:"Zumpango",costo:40}
 ];
 const MTIPOS=[["🛒","Compras","Te compramos lo que necesites"],["📦","Recoger y entregar","Paquetes, documentos, llaves…"],["🍔","Comida","Te traemos tu comida"],["💊","Farmacia","Medicamentos y más"],["🧾","Pagos y trámites","Recibos, depósitos, filas"]];
 let md={b:null,t:null,que:"",rec:"",ent:"",n:"",cu:"Lo antes posible"};
 function renderMand(a){
   const esc=v=>String(v).replace(/"/g,"&quot;").replace(/</g,"&lt;");
   const bindBack=()=>a.querySelectorAll(".back").forEach(b=>b.onclick=()=>{if(b.dataset.bb!=null){md.b=null}else view=null;render();window.scrollTo(0,0)});
+  if(MANDS.length===1)md.b=0;
   if(md.b==null){
     a.innerHTML=`<button class="back">‹ Regresar</button><h2 style="padding:0 14px 4px">🛵 Mandaditos</h2><p style="padding:0 14px 10px;margin:0;color:#666;font-size:14px">Te llevamos lo que pidas. Elige quién te hace el mandado.</p><div class="bk">${MANDS.map((M,i)=>`<div class="sv" data-mb="${i}" style="gap:12px">${M.img?`<img src="${M.img}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none">`:""}<span style="flex:1"><b style="color:#222">${M.nombre}</b><br><small style="color:#666">📍 ${M.lugar} · Servicio ${fmt(M.costo)}</small><br><small class="tl">📞 ${tel10(M.wa)?telFmt(tel10(M.wa)):"Teléfono por confirmar"}</small></span><b>›</b></div>`).join("")}<button class="back" style="display:block;margin:10px auto 0">‹ Regresar</button></div>`;
     bindBack();a.querySelectorAll("[data-mb]").forEach(b=>b.onclick=()=>{md.b=+b.dataset.mb;render();window.scrollTo(0,0)});return}
   const M=MANDS[md.b];
-  a.innerHTML=`<button class="back" data-bb="1">‹ Ver otros mandaditos</button><h2 style="padding:0 14px 10px">🛵 ${M.nombre}</h2><div class="bk">
+  a.innerHTML=`<button class="back"${MANDS.length>1?' data-bb="1"':""}>‹ ${MANDS.length>1?"Ver otros mandaditos":"Regresar"}</button><h2 style="padding:0 14px 10px">🛵 ${M.nombre}</h2><div class="bk">
   ${M.img?`<img src="${M.img}" alt="${M.nombre}" style="display:block;width:100%;max-height:240px;object-fit:contain;border-radius:8px;margin-bottom:10px;background:#f7f7f7">`:""}
   ${contacto(M,`<br>💵 Costo del servicio: <b>${fmt(M.costo)}</b>`)}
   <h3>¿Qué te hacemos?</h3>${MTIPOS.map(t=>`<div class="sv inf"><span>${t[0]} <b style="color:#222">${t[1]}</b><br><small style="color:#666">${t[2]}</small></span></div>`).join("")}
-  <small class="note" style="display:block">Si te compramos algo, el costo de los productos se paga aparte al entregar.</small>
-  <button class="back" data-bb="1" style="display:block;margin:10px auto 0">‹ Ver otros mandaditos</button></div>`;
+  <div class="desc"><b>Límite:</b> 3 productos.<br><b>Compras contra entrega:</b> los productos se pagan al recibirlos, aparte del costo del servicio.</div>
+  <button class="back"${MANDS.length>1?' data-bb="1"':""} style="display:block;margin:10px auto 0">‹ ${MANDS.length>1?"Ver otros mandaditos":"Regresar"}</button></div>`;
   bindBack();
 }
 // DIRECTORIO: datos de contacto. tel = WhatsApp sin el 52 · lugar = dirección para "Cómo llegar" (Google Maps)
@@ -472,7 +471,7 @@ const IC={pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 
  hora:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  lupa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>'};
 // Apartados: [foto, color 1, color 2, foto recortada]
-const TILES={"Terramar Yessi":["img/terramar-oleo-capilar.jpg","#3446b8","#18216a"],"Pollos asados":["img/pollo-rostizado.jpg","#ff6a2b","#c42a14"],"Cocina económica":["img/comida-chiles.jpg","#e39a12","#9a5200"],"Materiales de construcción":["img/cemento.jpg","#a0673f","#5c3721"],"Mecánica de moto":["img/moto1.jpg","#2f86f6","#0b3d91"],"Mandaditos":["img/mandaditos2.jpg","#14b39b","#08695b"],"Barbería":["img/cita/c1.webp","#e2335f","#8a1032"],"Filo Barber Studio":["img/cita/3.webp","#ff7a1f","#22232d",1]};
+const TILES={"Terramar Yessi":["img/terramar-oleo-capilar.jpg","#3446b8","#18216a"],"Pollos asados":["img/pollo-rostizado.jpg","#ff6a2b","#c42a14"],"Cocina económica":["img/comida-chiles.jpg","#e39a12","#9a5200"],"Materiales de construcción":["img/cemento.jpg","#a0673f","#5c3721"],"Mecánica de moto":["img/moto1.jpg","#2f86f6","#0b3d91"],"Mandaditos":["img/mandaditos-zumpango.jpg","#14b39b","#08695b"],"Barbería":["img/cita/c1.webp","#e2335f","#8a1032"],"Filo Barber Studio":["img/cita/3.webp","#ff7a1f","#22232d",1]};
 const plural=(n,w)=>n===1?w:w.split(" ").map(x=>x+(/[aeiouáéíóú]$/i.test(x)?"s":"es")).join(" ");
 const nBiz=c=>c.pick?CATS.filter(x=>x.parent===c.n).length:c.barber?BARBERS.length:c.mand?MANDS.length:1;
 const subOf=c=>c.pick?nBiz(c)+" "+plural(nBiz(c),c.que):c.barber?nBiz(c)+" "+plural(nBiz(c),"barbería"):c.mand?nBiz(c)+" "+plural(nBiz(c),"servicio"):c.taller?"Taller y servicio":c.cita?"Agenda tu cita":c.p.length+" productos";
