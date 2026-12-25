@@ -6,3 +6,4 @@
 - Ningún otro negocio lleva número: se deja `wa:""`.
 - No publicar nada (ni GitHub ni artifact) hasta que el dueño lo ordene.
 - Todo producto de Terramar Yessi muestra el aviso de descuento y cupón (AVISO_TERRAMAR en index.html, se agrega solo).
+- Cuando pida ver el artefacto, darle el enlace https://claude.ai/artifact/LLSnVNVqBC5pLBioZcBDNs (se ve como tarjeta).
