@@ -480,7 +480,7 @@ function contacto(B,extra=""){const t=tel10(B.wa),fbOk=B.fb&&!/^https?:\/\/(www\
   return `<div class="ct"><div class="cn">${B.nombre}</div><div class="cr"><i>${IC.pin}</i><span>${B.lugar||"Ubicación por confirmar"}</span></div><div class="cr"><i>${IC.tel}</i><span>${t?telFmt(t):"Teléfono por confirmar"}</span></div>${B.hor?`<div class="cr"><i>${IC.hora}</i><span>${B.hor}</span></div>`:""}${extra?`<div class="cr"><i>$</i><span>${extra.replace(/^<br>\s*💵\s*/,"")}</span></div>`:""}<div class="ctb">${t?`<a class="call" href="tel:+52${t}">${IC.tel}Llamar</a>`:""}${B.lugar?`<a class="map" href="${B.mapa?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(B.mapa):mapUrl(B.lugar)}" target="_blank" rel="noopener">${IC.map}Cómo llegar</a>`:""}</div>${fbOk?`<a class="fb" style="margin:10px 0 0" href="${B.fb}" target="_blank" rel="noopener"><b style="font-family:Arial;font-size:20px">f</b> Visítanos en Facebook</a>`:""}</div>`}
 const bizOf=ci=>{const c=CATS[ci];return c.parent||c.wa?{nombre:c.n,wa:c.wa,lugar:c.lugar,mapa:c.mapa,fb:c.fb}:TIENDA};
 // CITA EN LÍNEA (prueba) · pantalla completa, diseño propio. Barberos, servicios [nombre, detalle, precio, minutos, foto (texto), ícono]
-const CITA={nombre:"Filo",sub:"Barber Studio",wa:"525664362580",fb:"https://www.facebook.com/share/1CpBxg8T54/",
+const CITA={nombre:"Filo",sub:"Barber Studio",wa:"",fb:"https://www.facebook.com/share/1CpBxg8T54/",
  cortes:[["img/cita/c1.webp","Low fade texturizado"],["img/cita/c2.webp","Mid fade con línea"],["img/cita/c3.webp","Fade con barba"],["img/cita/c4.webp","Fade con diseño"]],
 lugar:"Centro · Zumpango",abre:"09:00",cierra:"19:30",paso:30,dias:14,
  barberos:[{n:"Toño",esp:"Navaja y afeitado",f:"img/cita/1.webp",t:"img/cita/1t.webp"},{n:"Iván",esp:"Clásico y barba",f:"img/cita/2.webp",t:"img/cita/2t.webp"},{n:"Brandon",esp:"Fades y diseños",f:"img/cita/3.webp",t:"img/cita/3t.webp"},{n:"Kevin",esp:"Fades y color",f:"img/cita/4.webp",t:"img/cita/4t.webp"}],
@@ -519,13 +519,13 @@ function drawCita(){
     <div class="bot"><button class="go H" data-zt="ini"><span>Agendar cita</span><span>→</span></button></div></div>`}
   else if(cq.tab==="res"){
     let r=null;try{r=JSON.parse(localStorage.getItem("czres")||"null")}catch(_){}
-    h=`<div class="scr">${top}<div class="bd" style="padding-bottom:30px">${bk}<h2 class="H">Mis reservas</h2>${r?`<div class="mini"><div class="th">${THB(C.barberos.find(x=>x.n===r.b))}</div><div><small>${esc(r.s)} con ${esc(r.b)}</small><span class="H">${esc(r.h)}</span><small>${esc(r.d)}</small></div></div><small class="nt">Si necesitas moverla, escríbenos por WhatsApp.</small>`:`<div class="emp">Aún no tienes reservas.</div>`}<button class="go H" data-zt="ini" style="margin-top:20px"><span>Agendar cita</span><span>→</span></button></div></div>`}
+    h=`<div class="scr">${top}<div class="bd" style="padding-bottom:30px">${bk}<h2 class="H">Mis reservas</h2>${r?`<div class="mini"><div class="th">${THB(C.barberos.find(x=>x.n===r.b))}</div><div><small>${esc(r.s)} con ${esc(r.b)}</small><span class="H">${esc(r.h)}</span><small>${esc(r.d)}</small></div></div>${C.wa?`<small class="nt">Si necesitas moverla, escríbenos por WhatsApp.</small>`:""}`:`<div class="emp">Aún no tienes reservas.</div>`}<button class="go H" data-zt="ini" style="margin-top:20px"><span>Agendar cita</span><span>→</span></button></div></div>`}
   else if(cq.p==="bar"){
     const fs=Math.min(92,Math.floor(330/(B.n.length*.7)));
     h=`<div class="scr">${top}<div class="hero" id="zh">${bk}<div class="wm H">${C.nombre}</div>${FOTO(B)}<div class="vn H" style="font-size:${fs}px">${B.n}</div><div class="es">${B.esp}</div></div>
     <div class="pick"><div class="H">Elige tu barbero</div><div class="nums H">${C.barberos.map((x,i)=>`<button class="${i===cq.b?"on":""}" data-zb="${i}" aria-label="${x.n}">${i+1}</button>`).join("")}</div>
     <button class="go H" data-zgo="1" style="margin-top:14px"><span>Agendar cita</span><span>→</span></button>${xtra}
-    <a class="help" href="https://wa.me/${C.wa}?text=${encodeURIComponent("Hola, necesito ayuda para agendar una cita ✂️")}" target="_blank" rel="noopener"><i></i>Ayuda por WhatsApp</a></div></div>`}
+    ${C.wa?`<a class="help" href="https://wa.me/${C.wa}?text=${encodeURIComponent("Hola, necesito ayuda para agendar una cita ✂️")}" target="_blank" rel="noopener"><i></i>Ayuda por WhatsApp</a>`:""}</div></div>`}
   else if(cq.p==="vam"){h=`<div class="scr"><div class="spl big"><div class="H">¡Vamos con<br>${B.n}!</div></div></div>`;czGo("srv",1100)}
   else if(cq.p==="srv"){
     h=`<div class="scr">${top}<div class="bd">${bk}${ps(2)}${mini("Tu barbero",1)}${xtra}<h2 class="H">Elige tu servicio</h2>
@@ -546,8 +546,8 @@ function drawCita(){
     <div class="rr"><span>Día</span><b>${dl(D)}</b></div><div class="rr"><span>Servicio</span><b>${S[0]} · ${durTxt(S[3])}</b></div><div class="rr"><span>Precio</span><b>${fmt(S[2]).replace(".00","")}</b></div>
     <div class="rr"><span>A nombre de</span><input id="zn" placeholder="Tu nombre" autocomplete="name" value="${esc(cq.n)}"></div>
     <div class="rr"><span>Tu teléfono</span><input id="zt" type="tel" inputmode="tel" placeholder="10 dígitos" autocomplete="tel" value="${esc(cq.t)}"></div></div>
-    <small class="nt">Si necesitas moverla, escríbenos por WhatsApp.</small></div>
-    <div class="bot"><small class="msg" id="zm"></small><a class="go H" id="zc" href="https://wa.me/${C.wa}" target="_blank" rel="noopener"><span>Confirmar cita</span><span>→</span></a></div></div>`}
+    ${C.wa?`<small class="nt">Si necesitas moverla, escríbenos por WhatsApp.</small>`:""}</div>
+    <div class="bot"><small class="msg" id="zm"></small>${C.wa?`<a class="go H" id="zc" href="https://wa.me/${C.wa}" target="_blank" rel="noopener"><span>Confirmar cita</span><span>→</span></a>`:`<a class="go H dis" id="zc"><span>Citas aún no disponibles</span></a>`}</div></div>`}
   else if(cq.p==="agd"){h=`<div class="scr"><div class="spl big"><div class="H">¡Cita<br>agendada!</div></div></div>`;czGo("lst",1300)}
   else if(cq.p==="lst"){
     h=`<div class="scr"><div class="lst">${bk}<div class="ok">✓</div><h2 class="H">¡Listo, ${esc(cq.n.trim().split(" ")[0])}!</h2><p>Tu cita quedó agendada</p>
