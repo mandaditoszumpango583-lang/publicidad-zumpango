@@ -7,3 +7,4 @@
 - No publicar nada (ni GitHub ni artifact) hasta que el dueño lo ordene.
 - Todo producto de Terramar Yessi muestra el aviso de descuento y cupón (AVISO_TERRAMAR en index.html, se agrega solo).
 - Cuando pida ver el artefacto, darle el enlace https://claude.ai/artifact/LLSnVNVqBC5pLBioZcBDNs (se ve como tarjeta).
+- Flujo: 1) publicar el cambio en el artefacto y mostrar el enlace; 2) esperar aprobación; 3) solo entonces subir a GitHub.
